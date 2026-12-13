@@ -110,4 +110,4 @@ The JavaScript tests can be run with Node.js using `RUN_TESTS_WINDOWS.bat` or `n
 
 This is a research prototype, not a validated assistive device. Short isolated English keywords are the main scope. Confidence does not guarantee correctness; room noise, microphone quality, speech differences and segmentation may affect recognition. No clinical or accessibility-user study is claimed. Optional phrase recognition, personalisation and desktop control are not covered by the keyword model metrics.
 
-The training dataset is Google Speech Commands v2, CC BY 4.0. See `docs/DATASET_AND_CREDITS.md` for source links and `docs/AI_USE_DECLARATION.md` for assistance disclosure. Review the declaration against the university's required format before submission.
+The training dataset is Google Speech Commands v2, CC BY 4.0.
