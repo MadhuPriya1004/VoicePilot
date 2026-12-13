@@ -1,0 +1,28 @@
+{
+  "architecture": "CRNN-BiLSTM",
+  "labels": [
+    "yes",
+    "no",
+    "up",
+    "down",
+    "stop",
+    "go",
+    "unknown",
+    "silence"
+  ],
+  "sample_rate": 16000,
+  "n_samples": 16000,
+  "feature_config": {
+    "sample_rate": 16000,
+    "n_samples": 16000,
+    "n_fft": 400,
+    "hop_length": 160,
+    "n_mels": 64,
+    "fmin": 20,
+    "fmax": 7600,
+    "center": false,
+    "log_floor": 1e-06
+  },
+  "threshold": 0.36,
+  "seed": 42
+}

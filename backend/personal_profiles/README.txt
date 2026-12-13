@@ -1,0 +1,1 @@
+After Colab personal fine-tuning, put temporalcnn_personal_experimental.pt here. Do not upload voice recordings or profile checkpoints to a public repo. This file is intentionally not supplied because no personalised model has been trained yet.

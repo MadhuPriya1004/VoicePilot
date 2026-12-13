@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "VoicePilot | Hands-Free Study Companion",
+  "version": "3.0.0",
+  "description": "Local voice commands for Chrome; named activation, multi-command sessions, slideshow controls, personal memory, optional PowerPoint companion.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "storage",
+    "offscreen",
+    "notifications",
+    "tts"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "VoicePilot | Your voice, your study space"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "options_page": "permissions.html",
+  "minimum_chrome_version": "116",
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
+}

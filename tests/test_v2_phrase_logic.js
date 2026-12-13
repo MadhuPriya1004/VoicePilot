@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+const p=require('../extension/phrase-rules.js');
+assert.equal(p.matchPhrase('scroll down',p.aliasesFor()),'down');
+assert.equal(p.matchPhrase('next slide',p.aliasesFor()),'next_slide');
+assert.equal(p.matchPhrase('previous slide',p.aliasesFor()),'previous_slide');
+assert.equal(p.matchPhrase('go to sleep',p.aliasesFor()),'sleep');
+assert.equal(p.matchPhrase('hello',p.aliasesFor()),null,'generic hello must not wake');
+const mira=p.aliasesFor({assistantName:'Mira'});
+assert.equal(p.matchPhrase('hey mira',mira),'wake');
+assert.deepEqual(p.splitWakeAndCommand('hello mira scroll down',mira),{wake:true,command:'scroll down'});
+assert.deepEqual(p.memoryIntent('my name is Priya'),{type:'name',value:'priya'});
+assert.deepEqual(p.memoryIntent('your name is Nova'),{type:'assistant',value:'nova'});
+assert.deepEqual(p.memoryIntent('what is my name'),{type:'recall'});
+assert.equal(p.cleanPersonName('madhu priya'),'Madhu Priya');
+assert.equal(p.cleanPersonName('next slide'),null);
+assert.equal(p.shouldDispatch({requireWake:true,armedUntil:3000,now:2000}),true);
+assert.equal(p.shouldDispatch({requireWake:true,armedUntil:1000,now:2000}),false);
+console.log('PASS 13 v2 phrase/session/memory assertions');

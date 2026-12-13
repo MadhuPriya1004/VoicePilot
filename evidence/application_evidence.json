@@ -1,0 +1,537 @@
+{
+  "health": {
+    "architecture": "CRNN-BiLSTM",
+    "desktop_slides_enabled": false,
+    "device": "cpu",
+    "error": null,
+    "labels": [
+      "yes",
+      "no",
+      "up",
+      "down",
+      "stop",
+      "go",
+      "unknown",
+      "silence"
+    ],
+    "model_loaded": true,
+    "personal_model_error": null,
+    "personal_model_loaded": false,
+    "phrase_model_installed": false,
+    "threshold": 0.36
+  },
+  "parity": [
+    {
+      "file": "yes.wav",
+      "notebook": {
+        "yes": 0.9769220352172852,
+        "no": 0.002498078625649214,
+        "up": 0.0035747424699366093,
+        "down": 0.004464345518499613,
+        "stop": 0.003223132574930787,
+        "go": 0.0033051727805286646,
+        "unknown": 0.0029496802017092705,
+        "silence": 0.003062813775613904
+      },
+      "application": {
+        "down": 0.004464,
+        "go": 0.003305,
+        "no": 0.002498,
+        "silence": 0.003063,
+        "stop": 0.003223,
+        "unknown": 0.00295,
+        "up": 0.003575,
+        "yes": 0.976922
+      },
+      "max_abs_difference": 3.4551849961272224e-07,
+      "pass": true,
+      "http_status": 200
+    },
+    {
+      "file": "up.wav",
+      "notebook": {
+        "yes": 0.003319890471175313,
+        "no": 0.0037543054204434156,
+        "up": 0.9484376907348633,
+        "down": 0.0056290715001523495,
+        "stop": 0.009341021999716759,
+        "go": 0.00200505624525249,
+        "unknown": 0.023500701412558556,
+        "silence": 0.004012268036603928
+      },
+      "application": {
+        "down": 0.005629,
+        "go": 0.002005,
+        "no": 0.003754,
+        "silence": 0.004012,
+        "stop": 0.009341,
+        "unknown": 0.023501,
+        "up": 0.948438,
+        "yes": 0.00332
+      },
+      "max_abs_difference": 3.092651367220256e-07,
+      "pass": true,
+      "http_status": 200
+    },
+    {
+      "file": "stop.wav",
+      "notebook": {
+        "yes": 0.003847131971269846,
+        "no": 0.004363778978586197,
+        "up": 0.004286791663616896,
+        "down": 0.0028253511991351843,
+        "stop": 0.974433422088623,
+        "go": 0.0031093405559659004,
+        "unknown": 0.0038558884989470243,
+        "silence": 0.003278358606621623
+      },
+      "application": {
+        "down": 0.002825,
+        "go": 0.003109,
+        "no": 0.004364,
+        "silence": 0.003278,
+        "stop": 0.974433,
+        "unknown": 0.003856,
+        "up": 0.004287,
+        "yes": 0.003847
+      },
+      "max_abs_difference": 4.220886230532628e-07,
+      "pass": true,
+      "http_status": 200
+    }
+  ],
+  "invalid": [
+    {
+      "file": "bad.txt",
+      "http_status": 400,
+      "response": {
+        "accepted": false,
+        "error": "Supported files: WAV, MP3, M4A, MP4, WebM, OGG"
+      },
+      "pass": true
+    },
+    {
+      "file": "empty.wav",
+      "http_status": 400,
+      "response": {
+        "accepted": false,
+        "error": "The audio file is empty"
+      },
+      "pass": true
+    }
+  ],
+  "unseen": [
+    {
+      "file": "Yes.webm",
+      "expected": "yes",
+      "http_status": 200,
+      "result": {
+        "accepted": true,
+        "architecture": "CRNN-BiLSTM",
+        "audio_window": {
+          "alignment": "whole-word consensus (experimental)",
+          "window_end_s": 2.14,
+          "window_start_s": 1.41
+        },
+        "command": "yes",
+        "confidence": 0.9778,
+        "latency_ms": 74.01,
+        "model_profile": "general",
+        "note": "Experimental isolated-word consensus. The model was trained on single-word clips; arbitrary phrases are not reliable.",
+        "probabilities": {
+          "down": 0.004046,
+          "go": 0.002987,
+          "no": 0.002877,
+          "silence": 0.002899,
+          "stop": 0.003722,
+          "unknown": 0.00251,
+          "up": 0.003157,
+          "yes": 0.977801
+        },
+        "reason": "candidate accepted by provisional consensus rule",
+        "scan": {
+          "candidates": [
+            {
+              "accepted": true,
+              "agreeing_windows": 4,
+              "agreement": 1.0,
+              "command": "yes",
+              "confidence": 0.9778,
+              "end_s": 2.14,
+              "margin": 0.9738,
+              "reason": "candidate accepted by provisional consensus rule",
+              "second_choice": "down",
+              "second_confidence": 0.004,
+              "start_s": 1.41,
+              "supporting_windows": 4
+            }
+          ],
+          "energy_eligible_windows": 9,
+          "possible_commands": [
+            {
+              "accepted": true,
+              "agreeing_windows": 4,
+              "agreement": 1.0,
+              "command": "yes",
+              "confidence": 0.9778,
+              "end_s": 2.14,
+              "margin": 0.9738,
+              "reason": "candidate accepted by provisional consensus rule",
+              "second_choice": "down",
+              "second_confidence": 0.004,
+              "start_s": 1.41,
+              "supporting_windows": 4
+            }
+          ],
+          "scanned_seconds": 3.78,
+          "warning": "Results are provisional: consensus can still be wrong. Do not trigger automatic browser actions from this page.",
+          "windows_checked": 21
+        },
+        "threshold": 0.36
+      },
+      "request_ms": 148.13109999522567
+    },
+    {
+      "file": "No.webm",
+      "expected": "no",
+      "http_status": 200,
+      "result": {
+        "accepted": true,
+        "architecture": "CRNN-BiLSTM",
+        "audio_window": {
+          "alignment": "whole-word consensus (experimental)",
+          "window_end_s": 0.68,
+          "window_start_s": 0.18
+        },
+        "command": "no",
+        "confidence": 0.9823,
+        "latency_ms": 46.57,
+        "model_profile": "general",
+        "note": "Experimental isolated-word consensus. The model was trained on single-word clips; arbitrary phrases are not reliable.",
+        "probabilities": {
+          "down": 0.001162,
+          "go": 0.003341,
+          "no": 0.982261,
+          "silence": 0.003036,
+          "stop": 0.002647,
+          "unknown": 0.002424,
+          "up": 0.002603,
+          "yes": 0.002525
+        },
+        "reason": "candidate accepted by provisional consensus rule",
+        "scan": {
+          "candidates": [
+            {
+              "accepted": true,
+              "agreeing_windows": 4,
+              "agreement": 1.0,
+              "command": "no",
+              "confidence": 0.9823,
+              "end_s": 0.68,
+              "margin": 0.9789,
+              "reason": "candidate accepted by provisional consensus rule",
+              "second_choice": "go",
+              "second_confidence": 0.0033,
+              "start_s": 0.18,
+              "supporting_windows": 4
+            }
+          ],
+          "energy_eligible_windows": 5,
+          "possible_commands": [
+            {
+              "accepted": true,
+              "agreeing_windows": 4,
+              "agreement": 1.0,
+              "command": "no",
+              "confidence": 0.9823,
+              "end_s": 0.68,
+              "margin": 0.9789,
+              "reason": "candidate accepted by provisional consensus rule",
+              "second_choice": "go",
+              "second_confidence": 0.0033,
+              "start_s": 0.18,
+              "supporting_windows": 4
+            }
+          ],
+          "scanned_seconds": 2.1,
+          "warning": "Results are provisional: consensus can still be wrong. Do not trigger automatic browser actions from this page.",
+          "windows_checked": 12
+        },
+        "threshold": 0.36
+      },
+      "request_ms": 88.8988000806421
+    },
+    {
+      "file": "Up.webm",
+      "expected": "up",
+      "http_status": 200,
+      "result": {
+        "accepted": true,
+        "architecture": "CRNN-BiLSTM",
+        "audio_window": {
+          "alignment": "whole-word consensus (experimental)",
+          "window_end_s": 0.34,
+          "window_start_s": 0.02
+        },
+        "command": "up",
+        "confidence": 0.9383,
+        "latency_ms": 34.84,
+        "model_profile": "general",
+        "note": "Experimental isolated-word consensus. The model was trained on single-word clips; arbitrary phrases are not reliable.",
+        "probabilities": {
+          "down": 0.005439,
+          "go": 0.010477,
+          "no": 0.004543,
+          "silence": 0.011904,
+          "stop": 0.004291,
+          "unknown": 0.02254,
+          "up": 0.938252,
+          "yes": 0.002554
+        },
+        "reason": "candidate accepted by provisional consensus rule",
+        "scan": {
+          "candidates": [
+            {
+              "accepted": true,
+              "agreeing_windows": 3,
+              "agreement": 1.0,
+              "command": "up",
+              "confidence": 0.9383,
+              "end_s": 0.34,
+              "margin": 0.9157,
+              "reason": "candidate accepted by provisional consensus rule",
+              "second_choice": "unknown",
+              "second_confidence": 0.0225,
+              "start_s": 0.02,
+              "supporting_windows": 3
+            }
+          ],
+          "energy_eligible_windows": 10,
+          "possible_commands": [
+            {
+              "accepted": true,
+              "agreeing_windows": 3,
+              "agreement": 1.0,
+              "command": "up",
+              "confidence": 0.9383,
+              "end_s": 0.34,
+              "margin": 0.9157,
+              "reason": "candidate accepted by provisional consensus rule",
+              "second_choice": "unknown",
+              "second_confidence": 0.0225,
+              "start_s": 0.02,
+              "supporting_windows": 3
+            }
+          ],
+          "scanned_seconds": 1.98,
+          "warning": "Results are provisional: consensus can still be wrong. Do not trigger automatic browser actions from this page.",
+          "windows_checked": 12
+        },
+        "threshold": 0.36
+      },
+      "request_ms": 81.211700104177
+    },
+    {
+      "file": "Down.webm",
+      "expected": "down",
+      "http_status": 200,
+      "result": {
+        "accepted": true,
+        "architecture": "CRNN-BiLSTM",
+        "audio_window": {
+          "alignment": "whole-word consensus (experimental)",
+          "window_end_s": 0.48,
+          "window_start_s": 0.05
+        },
+        "command": "down",
+        "confidence": 0.4569,
+        "latency_ms": 31.95,
+        "model_profile": "general",
+        "note": "Experimental isolated-word consensus. The model was trained on single-word clips; arbitrary phrases are not reliable.",
+        "probabilities": {
+          "down": 0.456946,
+          "go": 0.21285,
+          "no": 0.17323,
+          "silence": 0.033667,
+          "stop": 0.018094,
+          "unknown": 0.070962,
+          "up": 0.026666,
+          "yes": 0.007586
+        },
+        "reason": "candidate accepted by provisional consensus rule",
+        "scan": {
+          "candidates": [
+            {
+              "accepted": true,
+              "agreeing_windows": 3,
+              "agreement": 1.0,
+              "command": "down",
+              "confidence": 0.4569,
+              "end_s": 0.48,
+              "margin": 0.2441,
+              "reason": "candidate accepted by provisional consensus rule",
+              "second_choice": "go",
+              "second_confidence": 0.2128,
+              "start_s": 0.05,
+              "supporting_windows": 3
+            },
+            {
+              "accepted": false,
+              "agreeing_windows": 5,
+              "agreement": 1.0,
+              "command": "silence",
+              "confidence": 0.9709,
+              "end_s": 1.42,
+              "margin": 0.966,
+              "reason": "uncertain: insufficient confidence, margin, or agreement",
+              "second_choice": "up",
+              "second_confidence": 0.0049,
+              "start_s": 1.1,
+              "supporting_windows": 5
+            }
+          ],
+          "energy_eligible_windows": 10,
+          "possible_commands": [
+            {
+              "accepted": true,
+              "agreeing_windows": 3,
+              "agreement": 1.0,
+              "command": "down",
+              "confidence": 0.4569,
+              "end_s": 0.48,
+              "margin": 0.2441,
+              "reason": "candidate accepted by provisional consensus rule",
+              "second_choice": "go",
+              "second_confidence": 0.2128,
+              "start_s": 0.05,
+              "supporting_windows": 3
+            }
+          ],
+          "scanned_seconds": 1.5,
+          "warning": "Results are provisional: consensus can still be wrong. Do not trigger automatic browser actions from this page.",
+          "windows_checked": 10
+        },
+        "threshold": 0.36
+      },
+      "request_ms": 75.71809994988143
+    },
+    {
+      "file": "Stop.webm",
+      "expected": "stop",
+      "http_status": 200,
+      "result": {
+        "accepted": false,
+        "architecture": "CRNN-BiLSTM",
+        "audio_window": {
+          "alignment": "whole-word consensus (experimental)",
+          "window_end_s": 1.26,
+          "window_start_s": 0.94
+        },
+        "command": "silence",
+        "confidence": 0.9694,
+        "latency_ms": 27.68,
+        "model_profile": "general",
+        "note": "Experimental isolated-word consensus. The model was trained on single-word clips; arbitrary phrases are not reliable.",
+        "probabilities": {
+          "down": 0.004082,
+          "go": 0.004726,
+          "no": 0.004193,
+          "silence": 0.96941,
+          "stop": 0.003186,
+          "unknown": 0.005037,
+          "up": 0.005212,
+          "yes": 0.004156
+        },
+        "reason": "Uncertain recognition; do not trigger any browser action",
+        "scan": {
+          "candidates": [
+            {
+              "accepted": false,
+              "agreeing_windows": 7,
+              "agreement": 1.0,
+              "command": "silence",
+              "confidence": 0.9694,
+              "end_s": 1.26,
+              "margin": 0.9642,
+              "reason": "uncertain: insufficient confidence, margin, or agreement",
+              "second_choice": "up",
+              "second_confidence": 0.0052,
+              "start_s": 0.94,
+              "supporting_windows": 7
+            }
+          ],
+          "energy_eligible_windows": 8,
+          "possible_commands": [],
+          "scanned_seconds": 1.32,
+          "warning": "Results are provisional: consensus can still be wrong. Do not trigger automatic browser actions from this page.",
+          "windows_checked": 8
+        },
+        "threshold": 0.36
+      },
+      "request_ms": 69.42070019431412
+    },
+    {
+      "file": "Go.webm",
+      "expected": "go",
+      "http_status": 200,
+      "result": {
+        "accepted": false,
+        "architecture": "CRNN-BiLSTM",
+        "audio_window": {
+          "alignment": "whole-word consensus (experimental)",
+          "window_end_s": 0.39,
+          "window_start_s": 0.03
+        },
+        "command": "go",
+        "confidence": 0.3239,
+        "latency_ms": 21.49,
+        "model_profile": "general",
+        "note": "Experimental isolated-word consensus. The model was trained on single-word clips; arbitrary phrases are not reliable.",
+        "probabilities": {
+          "down": 0.015483,
+          "go": 0.323857,
+          "no": 0.221373,
+          "silence": 0.095013,
+          "stop": 0.032749,
+          "unknown": 0.11178,
+          "up": 0.172418,
+          "yes": 0.027326
+        },
+        "reason": "Uncertain recognition; do not trigger any browser action",
+        "scan": {
+          "candidates": [
+            {
+              "accepted": false,
+              "agreeing_windows": 2,
+              "agreement": 1.0,
+              "command": "go",
+              "confidence": 0.3239,
+              "end_s": 0.39,
+              "margin": 0.1025,
+              "reason": "uncertain: insufficient confidence, margin, or agreement",
+              "second_choice": "no",
+              "second_confidence": 0.2214,
+              "start_s": 0.03,
+              "supporting_windows": 2
+            }
+          ],
+          "energy_eligible_windows": 6,
+          "possible_commands": [],
+          "scanned_seconds": 1.08,
+          "warning": "Results are provisional: consensus can still be wrong. Do not trigger automatic browser actions from this page.",
+          "windows_checked": 6
+        },
+        "threshold": 0.36
+      },
+      "request_ms": 63.644299982115626
+    }
+  ],
+  "unseen_count": 6,
+  "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "timing_scope": "warm Flask test-client request, WAV decoding + preprocessing + inference + response; excludes network and browser capture",
+  "one_prediction_ms": 7.003300124779344,
+  "median_10_ms": 6.973099894821644,
+  "all_parity_pass": true,
+  "all_invalid_pass": true
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoicePilot | Study companion</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header class="masthead">
+ <div class="eyebrow">MSc Data Science · Voice interaction</div>
+ <div class="title-row"><div><h1>VoicePilot<span class="dot">.</span></h1><p>Your hands-free study companion</p></div><span class="edition">PROJECT 3.0</span></div>
+ <div class="mic-status"><span id="live">Microphone OFF</span><span id="session">Call my name to start a session</span></div>
+ <div class="vp-level" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="vp-level-label" id="levelText">Microphone off</span></div>
+</header>
+<main>
+ <section class="card" aria-label="Accessibility display"><div class="section-head"><h2>Accessibility display</h2><span class="tag">Local</span></div><div class="access-settings"><label class="tick"><input type="checkbox" id="reduceMotion"> Reduce motion</label><label class="tick"><input type="checkbox" id="highContrast"> High contrast</label></div><button class="secondary" id="dockWidget" style="width:100%">Show mic dock on this tab</button><p class="hint">Opt-in on ordinary webpages. The dock stays fixed at the side, does not start the mic automatically, and can be removed at any time.</p></section><section class="card" aria-label="Getting started">
+  <div class="section-head"><h2>01 / Getting started</h2><span id="api" class="tiny">Checking local engine…</span></div>
+  <label for="mode">Speech mode</label>
+  <select id="mode"><option value="PHRASE">Offline commands (recommended)</option><option value="FREE">Free speech (experimental)</option><option value="CNN">Audio sequence model · six keywords</option></select>
+  <div class="button-row"><button id="start" class="primary">🎙 Start listening</button><button id="stop" class="secondary">Stop</button></div>
+  <label class="tick"><input type="checkbox" id="wake"><span>Require my name to activate commands</span></label>
+  <p class="hint">Say <strong id="wakeExample">“Hello VoicePilot”</strong>, then give several commands. The session refreshes after every command. Say <strong>“go to sleep”</strong> to disarm it.</p>
+  <label class="tick action-toggle"><input type="checkbox" id="auto"><span>Allow voice commands to perform actions</span></label>
+  <p class="hint">Keep this OFF when testing a new command or microphone.</p>
+ </section>
+ <section class="card">
+  <div class="section-head"><h2>02 / Your personal setup</h2><span class="tag">On this device</span></div>
+  <div class="two"><div><label for="assistantName">Assistant name</label><input id="assistantName" placeholder="VoicePilot" maxlength="36" autocomplete="off"></div><div><label for="userName">Your name</label><input id="userName" placeholder="e.g. Priya" maxlength="36" autocomplete="off"></div></div>
+  <div class="button-row"><button id="saveNames" class="secondary">Save names</button><button id="clearMemory" class="text-btn">Clear my memory</button></div>
+  <label class="tick"><input type="checkbox" id="rememberNames"><span>Remember names on this computer</span></label>
+  <p class="hint">With memory ON, say “My name is Priya”. Ask “What is my name?” to hear it back. Stored using Chrome local storage, <strong>not website cookies</strong>.</p>
+  <label class="tick"><input type="checkbox" id="guidance"><span>Read status and responses aloud</span></label>
+  <button id="family" class="link-button">Family & accessibility preferences <span>→</span></button>
+ </section>
+ <section class="card">
+  <div class="section-head"><h2>03 / Browser & slides</h2><span class="tag">Try it</span></div>
+  <div class="button-row"><button id="allowSite" class="secondary">Allow this website</button><button id="perm" class="secondary">Microphone permission</button></div>
+  <div id="siteName" class="hint">Open a webpage to approve actions.</div>
+  <div id="cmds" class="command-grid"></div>
+  <label class="tick"><input type="checkbox" id="desktopSlides"><span>Use optional Windows PowerPoint companion</span></label>
+  <p class="hint">For a desktop PowerPoint slideshow, run <code>ENABLE_POWERPOINT_WINDOWS.bat</code> and start Slide Show (F5). Otherwise, web slideshow controls are attempted.</p>
+ </section>
+ <section class="card">
+  <div class="section-head"><h2>04 / Model & preferences</h2></div>
+  <label class="tick"><input type="checkbox" id="assist"><span>Personalised accessibility mode</span></label>
+  <label class="tick"><input type="checkbox" id="personalModel"><span>Use separately trained personal CNN, if installed</span></label>
+  <p id="profileState" class="hint">General keyword model selected</p>
+  <div class="button-row"><button id="phraseSettings" class="secondary">Edit phrases</button><button id="repeat" class="secondary">Hear status</button></div>
+  <div class="button-row"><button id="gallery" class="secondary">Demo gallery</button><button id="refresh" class="secondary">Check server</button></div>
+ </section>
+ <section class="card diagnostic">
+  <div class="section-head"><h2>Latest activity</h2><span class="live-dot"></span></div>
+  <div class="tiny upper">Last recognised speech</div>
+  <p id="lastPrediction" class="feedback">Nothing yet</p>
+  <div class="tiny upper">Action or warning</div>
+  <p id="status" class="feedback" role="status">No activity yet</p>
+  <p id="message" class="message" aria-live="polite"></p>
+ </section>
+</main><footer>VOICEPILOT · STUDENT PROJECT · LOCAL FIRST · 2026</footer>
+<script src="popup.js"></script></body></html>

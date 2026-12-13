@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>VoicePilot Local Gallery</title><style>
+body{font:16px system-ui;background:#101b30;color:#eaf3ff;max-width:1000px;margin:32px auto;padding:0 24px}
+h1{color:#51d5ba}p{color:#b4c7dc} .screen{background:#192941;border-radius:18px;min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px}
+img,video{max-width:100%;max-height:450px;border-radius:10px}button{background:#244265;color:#f0f7ff;border:0;border-radius:9px;padding:12px;margin:5px;cursor:pointer}label{display:inline-block;margin:14px 0}input{padding:8px;color:white}#status{font-weight:bold;color:#65dfc3}
+</style></head><body><h1>VoicePilot · Local Multimedia Gallery</h1><p>Upload your own JPG/PNG images or MP4/WebM video. The files stay in this browser tab. Use extension buttons or trained voice commands: GO, STOP, UP, DOWN. This is real media interaction, not AI classification of image pixels.</p>
+<label>Photos <input id="photos" type="file" accept="image/*" multiple></label><label> Videos <input id="videos" type="file" accept="video/mp4,video/webm" multiple></label>
+<div class="screen" id="screen">Choose photos or a video above.</div>
+<div><button data-command="up">UP · previous</button><button data-command="down">DOWN · next</button><button data-command="go">GO · play / start</button><button data-command="stop">STOP · pause</button></div>
+<p id="status">No media loaded</p><script src="ui-feedback.js"></script><script src="gallery.js"></script></body></html>

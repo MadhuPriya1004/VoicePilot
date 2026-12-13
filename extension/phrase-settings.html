@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>VoicePilot · Custom phrase mappings</title>
+<style>
+:root{color-scheme:light}body{font:16px/1.58 'Segoe UI',system-ui;background:#f7f5ef;color:#193139;max-width:800px;padding:24px;margin:20px auto}h1{font-size:28px;margin-bottom:8px}input{width:100%;padding:11px;font:inherit;box-sizing:border-box;border:1px solid #bad5c9;background:#fffefa;color:#193139;border-radius:9px}label{display:block;margin:17px 0;font-weight:700}.tip{color:#60747b;font-size:13px}button{padding:12px 20px;background:#087d72;color:#fff;border:0;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;transition:transform .2s}button:hover{transform:translateY(-1px)}button:focus-visible{outline:3px solid #f0b574}#status{min-height:22px}
+</style></head><body>
+<h1>VoicePilot — Spoken phrase settings</h1><p class="tip">These are <strong>alternative spoken phrases</strong> mapped to existing actions. This is not personal voice training and does not change the keyword model's eight classes. Each action needs at least one phrase; separate alternatives by commas.</p>
+<div id="fields"></div><p class="tip">Say one wake phrase (for example, <strong>hello voicepilot</strong>) then one action phrase and give several commands. Your session stays active while commands continue; say Go to sleep to end it.. To avoid unintended actions, commands are previewed by default.</p>
+<button id="save">Save phrases</button> <button id="reset" type="button">Restore defaults</button>
+<p id="status" aria-live="polite" role="status"></p><script src="phrase-rules.js"></script><script src="phrase-settings.js"></script></body></html>
